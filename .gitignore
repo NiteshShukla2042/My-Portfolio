@@ -26,3 +26,4 @@ dist/
 !.env.example
 *.log
 .DS_Store
+client/public/Nitesh_Shukla_Resume.pdf
