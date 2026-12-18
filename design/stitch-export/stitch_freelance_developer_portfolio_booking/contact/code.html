@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — MyPortfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#EBBF82',
+        'on-primary': '#442B00',
+        'primary-container': '#C89F65',
+        'on-primary-container': '#291800',
+        'secondary': '#DBC3A6',
+        'on-secondary': '#3C2E19',
+        'secondary-container': '#574630',
+        'on-secondary-container': '#F8DFC0',
+        'tertiary': '#ACC9F0',
+        'on-tertiary': '#123252',
+        'tertiary-container': '#2C4869',
+        'on-tertiary-container': '#D2E4FF',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#81C995',
+        'on-success': '#0A3818',
+        'background': '#131315',
+        'on-background': '#E4E2E4',
+        'surface': '#131315',
+        'surface-dim': '#131315',
+        'surface-bright': '#39393B',
+        'surface-container-lowest': '#0E0E10',
+        'surface-container-low': '#1B1B1D',
+        'surface-container': '#1F1F21',
+        'surface-container-high': '#2A2A2C',
+        'surface-container-highest': '#353437',
+        'on-surface': '#E4E2E4',
+        'surface-variant': '#4F453A',
+        'on-surface-variant': '#D2C4B5',
+        'outline': '#9B8F81',
+        'outline-variant': '#4F453A',
+        'inverse-surface': '#E4E2E4',
+        'inverse-on-surface': '#303032',
+        'inverse-primary': '#795825',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Yrsa"', 'sans-serif'],
+        'headline': ['"Yrsa"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Yrsa:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header / Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-12 h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+          <span data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface tracking-tight">MyPortfolio</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change"><span data-design-text-token="label-lg">Home</span></a>
+          <a href="../about/About.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change"><span data-design-text-token="label-lg">About</span></a>
+          <a href="../projects/Projects.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change"><span data-design-text-token="label-lg">Projects</span></a>
+          <a href="../services/Services.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change"><span data-design-text-token="label-lg">Services</span></a>
+          <a href="Contact.html" aria-current="page" class="font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change"><span data-design-text-token="label-lg">Contact</span></a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="../services/Services.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Book a Service</span>
+          </a>
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low text-on-surface border border-outline-variant cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" hidden class="md:hidden border-t border-outline-variant bg-surface-container-low">
+        <nav aria-label="Mobile" class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+          <a href="../home/Home.html" class="py-gutter-sm font-label text-label-lg text-on-surface-variant"><span data-design-text-token="label-lg">Home</span></a>
+          <a href="../about/About.html" class="py-gutter-sm font-label text-label-lg text-on-surface-variant"><span data-design-text-token="label-lg">About</span></a>
+          <a href="../projects/Projects.html" class="py-gutter-sm font-label text-label-lg text-on-surface-variant"><span data-design-text-token="label-lg">Projects</span></a>
+          <a href="../services/Services.html" class="py-gutter-sm font-label text-label-lg text-on-surface-variant"><span data-design-text-token="label-lg">Services</span></a>
+          <a href="Contact.html" aria-current="page" class="py-gutter-sm font-label text-label-lg text-primary"><span data-design-text-token="label-lg">Contact</span></a>
+          <a href="../services/Services.html" class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-primary text-on-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Book a Service</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="max-w-6xl mx-auto px-page-margin md:px-12 py-12 md:py-20 flex flex-col gap-gutter-xl">
+        <header class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Get in Touch
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Have a custom project in mind, a technical question, or need ongoing IT support? Send a message below and I will respond within one business day.
+          </p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Contact Form -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div id="contact-success" hidden role="status" class="p-gutter-lg rounded-md bg-surface-container-low border border-success flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-success text-title-lg shrink-0" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Message Sent</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Your inquiry has been saved. I will get back to you via email shortly.
+                </p>
+              </div>
+            </div>
+
+            <form id="contact-form" novalidate class="flex flex-col gap-gutter-lg p-gutter-xl rounded-md bg-surface-container-low border border-outline-variant">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Name *</span>
+                  <input id="c-name" type="text" placeholder="Your name" required class="w-full px-gutter-md py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <span id="c-err-name" hidden role="alert" data-design-text-token="label-md" class="font-label text-label-md text-error">Name is required.</span>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Email *</span>
+                  <input id="c-email" type="email" placeholder="you@example.com" inputmode="email" required class="w-full px-gutter-md py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <span id="c-err-email" hidden role="alert" data-design-text-token="label-md" class="font-label text-label-md text-error">Valid email is required.</span>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Subject *</span>
+                <input id="c-subject" type="text" placeholder="Project inquiry or IT consultation" required class="w-full px-gutter-md py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <span id="c-err-subject" hidden role="alert" data-design-text-token="label-md" class="font-label text-label-md text-error">Subject is required.</span>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Message *</span>
+                <textarea id="c-message" rows="5" placeholder="Tell me about your project timeline, requirements, or technical question..." required class="w-full px-gutter-md py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+                <span id="c-err-message" hidden role="alert" data-design-text-token="label-md" class="font-label text-label-md text-error">Please enter a message.</span>
+              </label>
+
+              <div class="flex justify-end">
+                <button id="send-msg-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Send Message</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Direct Contact & Social Links -->
+          <aside class="lg:col-span-5 flex flex-col gap-gutter-lg p-gutter-xl rounded-md bg-surface-container-low border border-outline-variant">
+            <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">Direct Channels</h2>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md p-gutter-md rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">mail</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-outline">Email</span>
+                  <a href="mailto:hello@myportfolio.dev" data-design-text-token="body-md" class="font-body text-body-md text-on-surface hover:text-primary">hello@myportfolio.dev</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-md p-gutter-md rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">code</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-outline">GitHub</span>
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" data-design-text-token="body-md" class="font-body text-body-md text-on-surface hover:text-primary">github.com/myportfolio</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-md p-gutter-md rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">work</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-outline">LinkedIn</span>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" data-design-text-token="body-md" class="font-body text-body-md text-on-surface hover:text-primary">linkedin.com/in/myportfolio</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-12 py-12 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">MyPortfolio</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Freelance Web Development &amp; IT Services</p>
+          </div>
+          <nav aria-label="Footer" class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">Home</span></a>
+            <a href="../about/About.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">About</span></a>
+            <a href="../projects/Projects.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">Projects</span></a>
+            <a href="../services/Services.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">Services</span></a>
+            <a href="Contact.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">Contact</span></a>
+          </nav>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-primary hover:text-primary-container"><span data-design-text-token="label-lg">GitHub</span></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-primary hover:text-primary-container"><span data-design-text-token="label-lg">LinkedIn</span></a>
+            <a href="mailto:hello@myportfolio.dev" class="font-label text-label-lg text-primary hover:text-primary-container"><span data-design-text-token="label-lg">Email</span></a>
+          </div>
+        </div>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-outline">© 2026 MyPortfolio. All rights reserved.</p>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) { drawer.removeAttribute('hidden'); toggle.setAttribute('aria-expanded', 'true'); }
+          else { drawer.setAttribute('hidden', ''); toggle.setAttribute('aria-expanded', 'false'); }
+        });
+      }
+
+      var form = document.getElementById('contact-form');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var valid = true;
+        function check(id, errId, cond) {
+          var err = document.getElementById(errId);
+          if (cond) { err.removeAttribute('hidden'); valid = false; }
+          else { err.setAttribute('hidden', ''); }
+        }
+        check('c-name', 'c-err-name', document.getElementById('c-name').value.trim().length < 2);
+        check('c-email', 'c-err-email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('c-email').value.trim()));
+        check('c-subject', 'c-err-subject', document.getElementById('c-subject').value.trim().length < 2);
+        check('c-message', 'c-err-message', document.getElementById('c-message').value.trim().length < 5);
+
+        if (valid) {
+          document.getElementById('contact-success').removeAttribute('hidden');
+          form.reset();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

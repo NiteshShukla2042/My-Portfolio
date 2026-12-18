@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — MyPortfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#EBBF82',
+        'on-primary': '#442B00',
+        'primary-container': '#C89F65',
+        'on-primary-container': '#291800',
+        'secondary': '#DBC3A6',
+        'on-secondary': '#3C2E19',
+        'secondary-container': '#574630',
+        'on-secondary-container': '#F8DFC0',
+        'tertiary': '#ACC9F0',
+        'on-tertiary': '#123252',
+        'tertiary-container': '#2C4869',
+        'on-tertiary-container': '#D2E4FF',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#81C995',
+        'on-success': '#0A3818',
+        'background': '#131315',
+        'on-background': '#E4E2E4',
+        'surface': '#131315',
+        'surface-dim': '#131315',
+        'surface-bright': '#39393B',
+        'surface-container-lowest': '#0E0E10',
+        'surface-container-low': '#1B1B1D',
+        'surface-container': '#1F1F21',
+        'surface-container-high': '#2A2A2C',
+        'surface-container-highest': '#353437',
+        'on-surface': '#E4E2E4',
+        'surface-variant': '#4F453A',
+        'on-surface-variant': '#D2C4B5',
+        'outline': '#9B8F81',
+        'outline-variant': '#4F453A',
+        'inverse-surface': '#E4E2E4',
+        'inverse-on-surface': '#303032',
+        'inverse-primary': '#795825',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Yrsa"', 'sans-serif'],
+        'headline': ['"Yrsa"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Yrsa:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header / Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-12 h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+          <span data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface tracking-tight">MyPortfolio</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="About.html" aria-current="page" class="font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">About</span>
+          </a>
+          <a href="../projects/Projects.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Projects</span>
+          </a>
+          <a href="../services/Services.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Services</span>
+          </a>
+          <a href="../contact/Contact.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="../services/Services.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Book a Service</span>
+          </a>
+
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" hidden class="md:hidden border-t border-outline-variant bg-surface-container-low">
+        <nav aria-label="Mobile" class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+          <a href="../home/Home.html" class="py-gutter-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">Home</span></a>
+          <a href="About.html" aria-current="page" class="py-gutter-sm font-label text-label-lg text-primary"><span data-design-text-token="label-lg">About</span></a>
+          <a href="../projects/Projects.html" class="py-gutter-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">Projects</span></a>
+          <a href="../services/Services.html" class="py-gutter-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">Services</span></a>
+          <a href="../contact/Contact.html" class="py-gutter-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">Contact</span></a>
+          <a href="../services/Services.html" class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-primary text-on-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Book a Service</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Intro & Profile Section -->
+      <section class="max-w-6xl mx-auto px-page-margin md:px-12 py-12 md:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-start">
+          <div class="lg:col-span-5">
+            <div class="rounded-lg overflow-hidden bg-surface-container-low border border-outline-variant">
+              <img src="images/image_1.png" alt="Portrait of the freelance web developer and IT service provider" class="w-full aspect-[4/3] object-cover block">
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="self-start inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Available for Freelance Projects</span>
+            </span>
+
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Crafting Reliable Web Software &amp; Practical IT Solutions
+            </h1>
+
+            <div class="flex flex-col gap-gutter-md max-w-prose">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                I am a freelance full-stack web developer and IT service provider focused on helping individuals, startups, and small businesses build a dependable presence online.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                My work centers on clean, maintainable code—from responsive React interfaces to structured Node.js and Express APIs backed by MongoDB. Beyond new builds, I provide hands-on website maintenance, debugging, and technical consultation so clients never feel stuck managing their own infrastructure.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="../services/Services.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Services</span>
+              </a>
+              <a href="../projects/Projects.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container hover:border-outline transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">View Projects</span>
+              </a>
+              <a href="../contact/Contact.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-3 font-label text-label-lg text-primary hover:text-primary-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Contact Me</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section class="border-t border-outline-variant bg-surface-container-lowest">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-12 py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Technical Skills</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+              Core technologies I use to design, build, and deploy modern web applications.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-sm p-gutter-xl rounded-md bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">web</span>
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">React &amp; JavaScript</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Component-driven user interfaces, client-side routing, form state management, and clean ES6+ JavaScript.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-sm p-gutter-xl rounded-md bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">dns</span>
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Node.js &amp; Express.js</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                RESTful APIs, server-side validation, payment gateway order verification, and structured backend architecture.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-sm p-gutter-xl rounded-md bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">database</span>
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">MongoDB, HTML &amp; CSS</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Schema design for bookings and inquiries, semantic HTML5, and responsive modern CSS layouts.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Professional Strengths -->
+      <section class="border-t border-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-12 py-section flex flex-col gap-gutter-xl">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Professional Strengths</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <div class="h-full flex flex-col gap-gutter-sm p-gutter-xl rounded-md bg-surface-container-low border border-outline-variant">
+              <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">Clear Scope &amp; Communication</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Every project begins with written deliverables, realistic milestones, and plain-language updates without technical jargon.
+              </p>
+            </div>
+            <div class="h-full flex flex-col gap-gutter-sm p-gutter-xl rounded-md bg-surface-container-low border border-outline-variant">
+              <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">Practical Debugging &amp; Support</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Fast root-cause diagnosis for layout issues, broken forms, API errors, and deployment hurdles for small business sites.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-12 py-12 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">MyPortfolio</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Freelance Web Development &amp; IT Services</p>
+          </div>
+
+          <nav aria-label="Footer" class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">Home</span></a>
+            <a href="About.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">About</span></a>
+            <a href="../projects/Projects.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">Projects</span></a>
+            <a href="../services/Services.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">Services</span></a>
+            <a href="../contact/Contact.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">Contact</span></a>
+          </nav>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-primary hover:text-primary-container"><span data-design-text-token="label-lg">GitHub</span></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-primary hover:text-primary-container"><span data-design-text-token="label-lg">LinkedIn</span></a>
+            <a href="mailto:hello@myportfolio.dev" class="font-label text-label-lg text-primary hover:text-primary-container"><span data-design-text-token="label-lg">Email</span></a>
+          </div>
+        </div>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-outline">© 2026 MyPortfolio. All rights reserved.</p>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

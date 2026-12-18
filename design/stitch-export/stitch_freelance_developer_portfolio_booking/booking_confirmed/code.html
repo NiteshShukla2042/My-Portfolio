@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmed — MyPortfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#EBBF82',
+        'on-primary': '#442B00',
+        'primary-container': '#C89F65',
+        'on-primary-container': '#291800',
+        'secondary': '#DBC3A6',
+        'on-secondary': '#3C2E19',
+        'secondary-container': '#574630',
+        'on-secondary-container': '#F8DFC0',
+        'tertiary': '#ACC9F0',
+        'on-tertiary': '#123252',
+        'tertiary-container': '#2C4869',
+        'on-tertiary-container': '#D2E4FF',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#81C995',
+        'on-success': '#0A3818',
+        'background': '#131315',
+        'on-background': '#E4E2E4',
+        'surface': '#131315',
+        'surface-dim': '#131315',
+        'surface-bright': '#39393B',
+        'surface-container-lowest': '#0E0E10',
+        'surface-container-low': '#1B1B1D',
+        'surface-container': '#1F1F21',
+        'surface-container-high': '#2A2A2C',
+        'surface-container-highest': '#353437',
+        'on-surface': '#E4E2E4',
+        'surface-variant': '#4F453A',
+        'on-surface-variant': '#D2C4B5',
+        'outline': '#9B8F81',
+        'outline-variant': '#4F453A',
+        'inverse-surface': '#E4E2E4',
+        'inverse-on-surface': '#303032',
+        'inverse-primary': '#795825',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Yrsa"', 'sans-serif'],
+        'headline': ['"Yrsa"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Yrsa:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col items-center justify-center bg-surface text-on-surface px-page-margin py-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <main class="w-full max-w-xl">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl md:p-12 rounded-md bg-surface-container-low border border-outline-variant flex flex-col items-center text-center gap-gutter-lg">
+        <!-- Success Icon -->
+        <div class="w-16 h-16 rounded-full bg-success/15 border border-success flex items-center justify-center">
+          <span class="material-symbols-outlined text-success text-headline-lg" aria-hidden="true">check_circle</span>
+        </div>
+
+        <header class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Booking Confirmed!
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Thank you for booking with MyPortfolio. Your payment signature has been verified and your slot is reserved.
+          </p>
+        </header>
+
+        <!-- Verified Booking Details -->
+        <dl class="w-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-lowest border border-outline-variant text-left">
+          <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-outline">Booking Reference</dt>
+            <dd id="conf-ref" data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">MP-2026-8419</dd>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-outline">Selected Service</dt>
+            <dd id="conf-service" data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Web Development</dd>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-outline">Date &amp; Time</dt>
+            <dd id="conf-datetime" data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">2026-12-22 · 10:00 AM IST</dd>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-outline">Payment Status</dt>
+            <dd class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-success/15 text-success">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Paid</span>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-md">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-outline">Amount Paid</dt>
+            <dd id="conf-amount" data-design-text-token="title-lg" class="font-body text-title-lg text-primary tabular-nums">₹15,000</dd>
+          </div>
+        </dl>
+
+        <a href="../home/Home.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Home</span>
+        </a>
+      </article>
+    </main>
+
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('ref')) document.getElementById('conf-ref').textContent = params.get('ref');
+      if (params.get('service')) document.getElementById('conf-service').textContent = params.get('service');
+      if (params.get('date') || params.get('time')) {
+        document.getElementById('conf-datetime').textContent = (params.get('date') || '2026-12-22') + ' · ' + (params.get('time') || '10:00 AM IST');
+      }
+      if (params.get('amount')) {
+        document.getElementById('conf-amount').textContent = '₹' + Number(params.get('amount')).toLocaleString('en-IN');
+      }
+    })();
+  </script>
+
+
+</body></html>
