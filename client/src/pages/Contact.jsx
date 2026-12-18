@@ -4,6 +4,7 @@ import { Card } from '../components/Card';
 import { FormField } from '../components/FormField';
 import { Icon } from '../components/Icon';
 import { MainLayout } from '../layouts/MainLayout';
+import { submitContactMessage } from '../services/api';
 import { PROFILE } from '../services/catalog';
 
 export function Contact() {
@@ -14,7 +15,9 @@ export function Contact() {
     message: '',
   });
   const [errors, setErrors] = useState({});
-  const [validatedPreview, setValidatedPreview] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     document.title = 'Contact — MyPortfolio';
@@ -27,14 +30,21 @@ export function Contact() {
       if (errors[field]) {
         setErrors((prev) => ({ ...prev, [field]: '' }));
       }
-      if (validatedPreview) {
-        setValidatedPreview(false);
+      if (submitSuccess) {
+        setSubmitSuccess(false);
+      }
+      if (submitError) {
+        setSubmitError('');
       }
     };
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    if (isSubmitting) {
+      return;
+    }
+
     const nextErrors = {};
 
     if (form.name.trim().length < 2) {
@@ -51,12 +61,33 @@ export function Contact() {
     }
 
     setErrors(nextErrors);
+    setSubmitError('');
+    setSubmitSuccess(false);
     if (Object.keys(nextErrors).length > 0) {
       return;
     }
 
-    setValidatedPreview(true);
-    setForm({ name: '', email: '', subject: '', message: '' });
+    setIsSubmitting(true);
+    try {
+      await submitContactMessage({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        subject: form.subject.trim(),
+        message: form.message.trim(),
+      });
+
+      setSubmitSuccess(true);
+      setForm({ name: '', email: '', subject: '', message: '' });
+    } catch (error) {
+      if (error.errors) {
+        setErrors((prev) => ({ ...prev, ...error.errors }));
+      }
+      setSubmitError(
+        error.message || 'Unable to send your message right now. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -72,16 +103,28 @@ export function Contact() {
         <div className="grid-12-lg">
           {/* Contact Form */}
           <div className="col-lg-7 flex-col-md">
-            {validatedPreview ? (
+            {submitSuccess ? (
               <div id="contact-success" role="status" className="alert-success">
                 <Icon name="check_circle" size="lg" className="text-success" />
                 <div className="flex-col-xs">
-                  <h2 className="text-title-md text-on-surface">
-                    Message Validated (Frontend Preview)
-                  </h2>
+                  <h2 className="text-title-md text-on-surface">Message Sent</h2>
                   <p className="text-body-md text-on-surface-variant">
-                    Your message passed frontend validation. Live inquiry submission will be enabled once the backend API is connected.
+                    Your inquiry has been saved. I will get back to you via email shortly.
                   </p>
+                </div>
+              </div>
+            ) : null}
+
+            {submitError ? (
+              <div id="contact-error" role="alert" className="alert-error">
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--gutter-md)' }}>
+                  <Icon name="error" size="lg" className="alert-error__icon" />
+                  <div className="flex-col-xs">
+                    <h2 className="text-title-md alert-error__text">
+                      Unable to Send Message
+                    </h2>
+                    <p className="text-body-md alert-error__text">{submitError}</p>
+                  </div>
                 </div>
               </div>
             ) : null}
@@ -144,8 +187,15 @@ export function Contact() {
               </FormField>
 
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                <Button id="send-msg-btn" type="submit" variant="primary">
-                  <span className="text-label-lg">Send Message</span>
+                <Button
+                  id="send-msg-btn"
+                  type="submit"
+                  variant="primary"
+                  disabled={isSubmitting}
+                >
+                  <span className="text-label-lg">
+                    {isSubmitting ? 'Sending...' : 'Send Message'}
+                  </span>
                   <Icon name="send" />
                 </Button>
               </div>

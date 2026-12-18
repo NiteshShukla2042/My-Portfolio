@@ -1,43 +1,277 @@
-import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Icon } from '../components/Icon';
 import { FocusedLayout } from '../layouts/FocusedLayout';
+import {
+  createPaymentOrder,
+  getBooking,
+  reportPaymentFailure,
+  verifyPayment,
+} from '../services/api';
+import { loadRazorpayCheckout } from '../services/razorpay';
+
+function formatStatusLabel(status) {
+  if (status === 'paid') return 'Paid';
+  if (status === 'failed') return 'Payment Failed';
+  return 'Awaiting Payment';
+}
 
 export function Payment() {
   const [searchParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  const customerName = searchParams.get('name') || 'Aarav Mehta';
-  const serviceName = searchParams.get('service') || 'Web Development';
-  const bookingDate = searchParams.get('date') || '2026-12-22';
-  const preferredTime = searchParams.get('time') || '10:00 AM IST';
-  const rawAmount = searchParams.get('amount') || '15000';
-  const formattedAmount = `₹${Number(rawAmount).toLocaleString('en-IN')}`;
+  const bookingId = searchParams.get('bookingId') || '';
+  const initialBooking =
+    location.state?.booking && location.state.booking.id === bookingId
+      ? location.state.booking
+      : null;
 
-  const [modalOpen, setModalOpen] = useState(false);
-  const [isCreatingOrder, setIsCreatingOrder] = useState(false);
-  const [statusBadge, setStatusBadge] = useState('Awaiting Payment');
+  const [booking, setBooking] = useState(initialBooking);
+  const [isLoadingBooking, setIsLoadingBooking] = useState(
+    Boolean(bookingId && !initialBooking)
+  );
+  const [loadError, setLoadError] = useState('');
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [processingLabel, setProcessingLabel] = useState('Pay Now with Razorpay');
+  const [statusBadge, setStatusBadge] = useState(
+    initialBooking ? formatStatusLabel(initialBooking.paymentStatus) : 'Awaiting Payment'
+  );
   const [bannerState, setBannerState] = useState(null);
+
+  const checkoutHandledRef = useRef(false);
 
   useEffect(() => {
     document.title = 'Payment Summary — MyPortfolio';
   }, []);
 
-  function openCheckout() {
-    setBannerState(null);
-    setIsCreatingOrder(true);
-    setTimeout(() => {
-      setIsCreatingOrder(false);
-      setModalOpen(true);
-    }, 300);
+  useEffect(() => {
+    if (!bookingId) {
+      setIsLoadingBooking(false);
+      setLoadError('No active booking was found. Please submit the booking form first.');
+      return undefined;
+    }
+
+    let cancelled = false;
+    setIsLoadingBooking(!initialBooking);
+    setLoadError('');
+
+    getBooking(bookingId)
+      .then((res) => {
+        if (cancelled) return;
+        const loaded = res.booking;
+        setBooking(loaded);
+        setStatusBadge(formatStatusLabel(loaded.paymentStatus));
+
+        if (loaded.paymentStatus === 'paid') {
+          navigate(`/booking-success?bookingId=${encodeURIComponent(loaded.id)}`, {
+            replace: true,
+            state: { booking: loaded },
+          });
+        }
+      })
+      .catch((error) => {
+        if (cancelled) return;
+        if (!initialBooking) {
+          setLoadError(
+            error.message || 'Unable to load booking details from the server.'
+          );
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setIsLoadingBooking(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [bookingId, navigate]);
+
+  async function recordFailureSafely(reason, orderId) {
+    if (!booking?.id) return;
+    try {
+      await reportPaymentFailure({
+        bookingId: booking.id,
+        reason,
+        orderId,
+      });
+    } catch {
+      // Failure logging is best-effort; UI still reflects failure cleanly.
+    }
   }
 
-  function showFailure(title, message, badge = 'Payment Unverified') {
-    setModalOpen(false);
-    setStatusBadge(badge);
-    setBannerState({ title, message });
+  async function handlePayNow() {
+    if (isProcessing || !booking?.id) {
+      return;
+    }
+
+    setBannerState(null);
+    setIsProcessing(true);
+    setProcessingLabel('Creating Razorpay Order...');
+    checkoutHandledRef.current = false;
+
+    try {
+      const orderResponse = await createPaymentOrder(booking.id);
+      const { keyId, order, booking: updatedBooking } = orderResponse;
+      setBooking(updatedBooking);
+      setStatusBadge('Awaiting Payment');
+
+      setProcessingLabel('Loading Razorpay Checkout...');
+      const RazorpayCheckout = await loadRazorpayCheckout();
+
+      const options = {
+        key: keyId,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'MyPortfolio',
+        description: `${updatedBooking.serviceName} (${updatedBooking.bookingReference})`,
+        order_id: order.id,
+        prefill: {
+          name: updatedBooking.fullName,
+          email: updatedBooking.email,
+          contact: updatedBooking.phone,
+        },
+        notes: {
+          bookingId: updatedBooking.id,
+          bookingReference: updatedBooking.bookingReference,
+        },
+        theme: {
+          color: '#ebbf82',
+        },
+        modal: {
+          ondismiss: async () => {
+            if (checkoutHandledRef.current) {
+              return;
+            }
+            checkoutHandledRef.current = true;
+            await recordFailureSafely(
+              'Checkout was closed before completing payment.',
+              order.id
+            );
+            setStatusBadge('Payment Cancelled');
+            setBannerState({
+              title: 'Payment Cancelled',
+              message:
+                'Checkout was closed before completing payment. Your booking remains unpaid until you retry.',
+            });
+            setIsProcessing(false);
+            setProcessingLabel('Pay Now with Razorpay');
+          },
+        },
+        handler: async (razorpayResponse) => {
+          checkoutHandledRef.current = true;
+          setProcessingLabel('Verifying Payment Signature...');
+
+          try {
+            const verifyResponse = await verifyPayment({
+              bookingId: updatedBooking.id,
+              razorpay_order_id: razorpayResponse.razorpay_order_id,
+              razorpay_payment_id: razorpayResponse.razorpay_payment_id,
+              razorpay_signature: razorpayResponse.razorpay_signature,
+            });
+
+            if (verifyResponse.booking?.paymentStatus === 'paid') {
+              navigate(
+                `/booking-success?bookingId=${encodeURIComponent(verifyResponse.booking.id)}`,
+                {
+                  replace: true,
+                  state: { booking: verifyResponse.booking },
+                }
+              );
+              return;
+            }
+
+            setStatusBadge('Payment Unverified');
+            setBannerState({
+              title: 'Payment Verification Incomplete',
+              message:
+                'Your payment could not be confirmed by the server. Your booking is not marked as paid.',
+            });
+          } catch (verifyError) {
+            if (verifyError.data?.alreadyPaid && verifyError.data?.booking) {
+              navigate(
+                `/booking-success?bookingId=${encodeURIComponent(verifyError.data.booking.id)}`,
+                {
+                  replace: true,
+                  state: { booking: verifyError.data.booking },
+                }
+              );
+              return;
+            }
+
+            setStatusBadge('Verification Failed');
+            setBannerState({
+              title: 'Payment Verification Failed',
+              message:
+                verifyError.message ||
+                'Payment signature verification failed. Your booking has not been confirmed.',
+            });
+          } finally {
+            setIsProcessing(false);
+            setProcessingLabel('Pay Now with Razorpay');
+          }
+        },
+      };
+
+      const razorpayInstance = new RazorpayCheckout(options);
+
+      razorpayInstance.on('payment.failed', async (failEvent) => {
+        if (checkoutHandledRef.current) {
+          return;
+        }
+        checkoutHandledRef.current = true;
+
+        const reason =
+          failEvent?.error?.description ||
+          failEvent?.error?.reason ||
+          'The Razorpay transaction failed.';
+
+        await recordFailureSafely(reason, order.id);
+        setStatusBadge('Payment Failed');
+        setBannerState({
+          title: 'Payment Failed',
+          message: `${reason} Your booking is not marked as paid. You can retry payment below.`,
+        });
+        setIsProcessing(false);
+        setProcessingLabel('Pay Now with Razorpay');
+      });
+
+      setProcessingLabel('Complete Payment in Razorpay...');
+      razorpayInstance.open();
+    } catch (error) {
+      if (error.data?.alreadyPaid && error.data?.booking) {
+        navigate(
+          `/booking-success?bookingId=${encodeURIComponent(error.data.booking.id)}`,
+          {
+            replace: true,
+            state: { booking: error.data.booking },
+          }
+        );
+        return;
+      }
+
+      const isConfigIssue = error.status === 503;
+      setStatusBadge(isConfigIssue ? 'Configuration Required' : 'Payment Error');
+      setBannerState({
+        title: isConfigIssue
+          ? 'Payment Configuration Required'
+          : 'Unable to Start Payment',
+        message:
+          error.message ||
+          'Could not initiate Razorpay Checkout. Please verify server configuration and try again.',
+      });
+      setIsProcessing(false);
+      setProcessingLabel('Pay Now with Razorpay');
+    }
   }
+
+  const formattedAmount = booking
+    ? `₹${Number(booking.amount).toLocaleString('en-IN')}`
+    : '₹0';
 
   return (
     <FocusedLayout>
@@ -50,11 +284,26 @@ export function Payment() {
             Review &amp; Complete Payment
           </h1>
           <p className="text-body-md text-on-surface-variant max-w-prose">
-            Verify your booking summary below. Clicking Pay Now requests a server-side order from the Node.js backend and launches Razorpay Checkout.
+            Verify your booking summary below. Clicking Pay Now creates a server-side order in INR and launches Razorpay Checkout with backend signature verification.
           </p>
         </header>
 
-        {/* Payment Status Alert Area (Error / Cancelled / Pending Integration) */}
+        {loadError ? (
+          <div id="payment-load-error" role="alert" className="alert-error">
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--gutter-md)' }}>
+              <Icon name="error" size="lg" className="alert-error__icon" />
+              <div className="flex-col-xs">
+                <h2 className="text-title-md alert-error__text">Booking Required</h2>
+                <p className="text-body-md alert-error__text">{loadError}</p>
+              </div>
+            </div>
+            <Button to="/booking" variant="secondary-compact">
+              <span className="text-label-lg">Go to Booking</span>
+            </Button>
+          </div>
+        ) : null}
+
+        {/* Payment Status Alert Area (Error / Cancelled / Configuration Missing) */}
         {bannerState ? (
           <div id="payment-status-banner" role="alert" className="alert-error">
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--gutter-md)' }}>
@@ -71,7 +320,8 @@ export function Payment() {
             <button
               id="retry-payment-btn"
               type="button"
-              onClick={openCheckout}
+              onClick={handlePayNow}
+              disabled={isProcessing || !booking}
               className="alert-error__btn text-label-lg"
             >
               Retry Payment
@@ -84,38 +334,50 @@ export function Payment() {
           <Card padding="xl" className="col-md-7 flex-col-lg">
             <h2 className="text-title-lg text-on-surface">Booking Details</h2>
 
-            <dl className="summary-list">
-              <div className="summary-row">
-                <dt className="text-label-md text-outline">Customer Name</dt>
-                <dd id="pay-name" className="text-body-md text-on-surface" style={{ textAlign: 'right' }}>
-                  {customerName}
-                </dd>
-              </div>
-              <div className="summary-row">
-                <dt className="text-label-md text-outline">Selected Service</dt>
-                <dd id="pay-service" className="text-title-md text-on-surface" style={{ textAlign: 'right' }}>
-                  {serviceName}
-                </dd>
-              </div>
-              <div className="summary-row">
-                <dt className="text-label-md text-outline">Booking Date</dt>
-                <dd id="pay-date" className="text-body-md text-on-surface tabular-nums" style={{ textAlign: 'right' }}>
-                  {bookingDate}
-                </dd>
-              </div>
-              <div className="summary-row">
-                <dt className="text-label-md text-outline">Preferred Time</dt>
-                <dd id="pay-time" className="text-body-md text-on-surface" style={{ textAlign: 'right' }}>
-                  {preferredTime}
-                </dd>
-              </div>
-              <div className="summary-row summary-row--last">
-                <dt className="text-label-md text-outline">Payment Status</dt>
-                <dd id="pay-status-badge" className="text-label-md text-primary">
-                  {statusBadge}
-                </dd>
-              </div>
-            </dl>
+            {isLoadingBooking ? (
+              <p className="text-body-md text-on-surface-variant">
+                Loading booking summary...
+              </p>
+            ) : (
+              <dl className="summary-list">
+                <div className="summary-row">
+                  <dt className="text-label-md text-outline">Booking Reference</dt>
+                  <dd className="text-label-sm text-primary tabular-nums" style={{ textAlign: 'right' }}>
+                    {booking ? booking.bookingReference : '—'}
+                  </dd>
+                </div>
+                <div className="summary-row">
+                  <dt className="text-label-md text-outline">Customer Name</dt>
+                  <dd id="pay-name" className="text-body-md text-on-surface" style={{ textAlign: 'right' }}>
+                    {booking ? booking.fullName : '—'}
+                  </dd>
+                </div>
+                <div className="summary-row">
+                  <dt className="text-label-md text-outline">Selected Service</dt>
+                  <dd id="pay-service" className="text-title-md text-on-surface" style={{ textAlign: 'right' }}>
+                    {booking ? booking.serviceName : '—'}
+                  </dd>
+                </div>
+                <div className="summary-row">
+                  <dt className="text-label-md text-outline">Booking Date</dt>
+                  <dd id="pay-date" className="text-body-md text-on-surface tabular-nums" style={{ textAlign: 'right' }}>
+                    {booking ? booking.bookingDate : '—'}
+                  </dd>
+                </div>
+                <div className="summary-row">
+                  <dt className="text-label-md text-outline">Preferred Time</dt>
+                  <dd id="pay-time" className="text-body-md text-on-surface" style={{ textAlign: 'right' }}>
+                    {booking ? booking.preferredTime : '—'}
+                  </dd>
+                </div>
+                <div className="summary-row summary-row--last">
+                  <dt className="text-label-md text-outline">Payment Status</dt>
+                  <dd id="pay-status-badge" className="text-label-md text-primary">
+                    {statusBadge}
+                  </dd>
+                </div>
+              </dl>
+            )}
           </Card>
 
           {/* Razorpay Checkout Action Card */}
@@ -131,14 +393,12 @@ export function Payment() {
               id="pay-now-btn"
               variant="primary"
               size="block"
-              disabled={isCreatingOrder}
-              onClick={openCheckout}
+              disabled={isProcessing || isLoadingBooking || !booking}
+              onClick={handlePayNow}
             >
               <Icon name="lock" />
               <span id="pay-btn-label" className="text-label-lg">
-                {isCreatingOrder
-                  ? 'Preparing Razorpay Checkout UI...'
-                  : 'Pay Now with Razorpay'}
+                {isProcessing ? processingLabel : 'Pay Now with Razorpay'}
               </span>
             </Button>
 
@@ -153,94 +413,6 @@ export function Payment() {
           </Card>
         </div>
       </section>
-
-      {/* Razorpay Checkout Interactive UI Overlay */}
-      {modalOpen ? (
-        <div
-          id="razorpay-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="rzp-modal-title"
-          className="modal-backdrop"
-        >
-          <div className="modal-dialog">
-            <header className="flex-between-start pb-md border-b-subtle">
-              <div className="flex-col-xs">
-                <span className="text-label-md text-primary">Razorpay Test Mode</span>
-                <h2 id="rzp-modal-title" className="text-title-lg text-on-surface">
-                  MyPortfolio Checkout
-                </h2>
-              </div>
-              <button
-                id="rzp-cancel-x"
-                type="button"
-                aria-label="Close Razorpay Checkout"
-                onClick={() =>
-                  showFailure(
-                    'Payment Cancelled',
-                    'Checkout was closed before completing payment. Your booking remains unpaid until you retry.'
-                  )
-                }
-                className="modal-close-btn"
-              >
-                <Icon name="close" size="lg" />
-              </button>
-            </header>
-
-            <div className="channel-card flex-between" style={{ alignItems: 'baseline' }}>
-              <span className="text-label-md text-on-surface-variant">Order Amount</span>
-              <span id="rzp-modal-amount" className="text-title-lg text-primary tabular-nums">
-                {formattedAmount}
-              </span>
-            </div>
-
-            <p className="text-body-md text-on-surface-variant">
-              Frontend UI preview only: Razorpay order creation and signature verification will be connected in the backend integration phase.
-            </p>
-
-            <div className="flex-col-sm">
-              <Button
-                id="rzp-pending-btn"
-                variant="primary"
-                style={{ width: '100%' }}
-                onClick={() =>
-                  showFailure(
-                    'Backend Integration Required',
-                    'Live Razorpay order creation and signature verification are not connected yet. Your booking has not been charged or confirmed.',
-                    'Awaiting Backend'
-                  )
-                }
-              >
-                <span className="text-label-lg">Razorpay Order Pending Backend</span>
-              </Button>
-              <Button
-                id="rzp-fail-btn"
-                variant="danger-outline"
-                onClick={() =>
-                  showFailure(
-                    'Payment Failed',
-                    'The Razorpay transaction failed or signature verification did not succeed. Your booking is not marked as paid.'
-                  )
-                }
-              >
-                <span className="text-label-lg">Simulate Payment Failure</span>
-              </Button>
-              <Button
-                id="rzp-cancel-btn"
-                variant="ghost"
-                onClick={() =>
-                  showFailure(
-                    'Payment Cancelled',
-                    'Checkout was closed before completing payment. Your booking remains unpaid until you retry.'
-                  )
-                }
-              >
-                <span className="text-label-lg">Cancel Checkout</span>
-              </Button>
-            </div>
-          </div>
-        </div>
-      ) : null}
     </FocusedLayout>
   );
 }

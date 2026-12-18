@@ -5,6 +5,7 @@ import { Card } from '../components/Card';
 import { FormField } from '../components/FormField';
 import { Icon } from '../components/Icon';
 import { MainLayout } from '../layouts/MainLayout';
+import { createBooking } from '../services/api';
 import { SERVICES_BY_ID, TIME_SLOTS } from '../services/catalog';
 
 function getTodayIsoDate() {
@@ -34,6 +35,8 @@ export function Booking() {
     description: '',
   });
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     document.title = 'Book Service — MyPortfolio';
@@ -54,11 +57,18 @@ export function Booking() {
       if (errors[field]) {
         setErrors((prev) => ({ ...prev, [field]: '' }));
       }
+      if (submitError) {
+        setSubmitError('');
+      }
     };
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    if (isSubmitting) {
+      return;
+    }
+
     const nextErrors = {};
 
     if (form.fullName.trim().length < 2) {
@@ -81,20 +91,37 @@ export function Booking() {
     }
 
     setErrors(nextErrors);
+    setSubmitError('');
     if (Object.keys(nextErrors).length > 0) {
       return;
     }
 
-    const nextParams = new URLSearchParams({
-      name: form.fullName.trim(),
-      email: form.email.trim(),
-      service: selectedService.name,
-      amount: String(selectedService.amount),
-      date: form.bookingDate,
-      time: form.preferredTime,
-    });
+    setIsSubmitting(true);
+    try {
+      const response = await createBooking({
+        fullName: form.fullName.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        service: selectedService.id,
+        bookingDate: form.bookingDate,
+        preferredTime: form.preferredTime,
+        description: form.description.trim(),
+      });
 
-    navigate(`/payment?${nextParams.toString()}`);
+      const booking = response.booking;
+      navigate(`/payment?bookingId=${encodeURIComponent(booking.id)}`, {
+        state: { booking },
+      });
+    } catch (error) {
+      if (error.errors) {
+        setErrors((prev) => ({ ...prev, ...error.errors }));
+      }
+      setSubmitError(
+        error.message || 'Unable to save your booking right now. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -118,6 +145,20 @@ export function Booking() {
             onSubmit={handleSubmit}
             className="col-lg-8 card card--pad-xl flex-col-lg"
           >
+            {submitError ? (
+              <div role="alert" className="alert-error">
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--gutter-md)' }}>
+                  <Icon name="error" size="lg" className="alert-error__icon" />
+                  <div className="flex-col-xs">
+                    <h2 className="text-title-md alert-error__text">
+                      Unable to Save Booking
+                    </h2>
+                    <p className="text-body-md alert-error__text">{submitError}</p>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+
             <div className="grid-form-2 grid-form-2--md">
               <FormField
                 label="Full Name *"
@@ -231,7 +272,11 @@ export function Booking() {
               </FormField>
             </div>
 
-            <FormField label="Project Description">
+            <FormField
+              label="Project Description"
+              error={errors.description}
+              errorId="error-description"
+            >
               <textarea
                 id="project-description"
                 name="description"
@@ -250,8 +295,10 @@ export function Booking() {
                   {selectedService ? selectedService.priceDisplay : '₹0'}
                 </span>
               </p>
-              <Button type="submit" variant="primary">
-                <span className="text-label-lg">Continue to Payment</span>
+              <Button type="submit" variant="primary" disabled={isSubmitting}>
+                <span className="text-label-lg">
+                  {isSubmitting ? 'Saving Booking...' : 'Continue to Payment'}
+                </span>
                 <Icon name="arrow_forward" />
               </Button>
             </div>
