@@ -123,6 +123,11 @@ img {
 }
 
 .material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
   display: inline-block;
   width: 1em;
   height: 1em;
@@ -130,9 +135,14 @@ img {
   box-sizing: content-box;
   overflow: hidden;
   white-space: nowrap;
+  word-wrap: normal;
   direction: ltr;
   vertical-align: middle;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  -webkit-font-smoothing: antialiased;
+  flex-shrink: 0;
   user-select: none;
 }
 

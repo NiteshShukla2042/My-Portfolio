@@ -23,6 +23,29 @@
   color: var(--color-success);
 }
 
+/* Icons */
+.icon--md {
+  font-size: 16px;
+}
+
+.icon--lg {
+  font-size: 20px;
+}
+
+.icon--headline {
+  font-size: 28px;
+}
+
+.icon--hero {
+  font-size: 28px;
+}
+
+@media (min-width: 768px) {
+  .icon--hero {
+    font-size: 40px;
+  }
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;

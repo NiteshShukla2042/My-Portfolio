@@ -1,12 +1,12 @@
 export function Icon({ name, className = '', size = 'md' }) {
   const sizeClass =
     size === 'lg'
-      ? 'text-title-lg'
+      ? 'icon--lg'
       : size === 'headline'
-        ? 'text-headline-md'
+        ? 'icon--headline'
         : size === 'hero'
-          ? 'text-headline-lg'
-          : 'text-title-md';
+          ? 'icon--hero'
+          : 'icon--md';
 
   return (
     <span
